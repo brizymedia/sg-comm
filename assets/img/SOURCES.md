@@ -81,3 +81,6 @@
 | concert.webp | Concert — 박상민콘서트 겨울이야기 | 6 |
 | exhibition.webp | Exhibition — 전국주민자치 박람회 | 6 |
 | design1~3.webp | System & Rental — 무대 · 음향 · 조명 · 영상 디자인 시안 | 7 |
+| posters2024.webp | 2024 주요 행사 포스터 21장 (회사소개 「연도별 주요 행사」) | 9 |
+
+연도별 주요 행사 목록(about.html #performance)은 같은 PDF 10~16쪽을 글자로 옮긴 것 — `tools/performance_data.py`, 다시 만들기 `python tools/build_performance.py`.
