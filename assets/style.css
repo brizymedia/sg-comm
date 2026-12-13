@@ -621,3 +621,29 @@ svg{flex:none}
 }
 a[href^="tel:"]{white-space:nowrap}
 @media (max-width:560px){.gal figcaption em{display:none}.gal figcaption{padding:26px 10px 10px}}
+
+/* 2026-12-13 회사소개서 반영: 회사 소개 · 조직 · 대표 행사 */
+.who{max-width:880px;margin:0 auto 40px;text-align:center;font-size:17.5px;line-height:1.85;color:var(--text)}
+.who b{color:var(--navy2)}
+.org{max-width:980px;margin:0 auto}
+.org-top{width:max-content;margin:0 auto;padding:14px 40px;border-radius:14px;background:var(--navy);color:#fff;font-size:19px;font-weight:800;position:relative}
+.org-top::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;background:var(--line)}
+.org-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.org-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;border-top:5px solid var(--blue)}
+.org-col.sys{border-top-color:var(--sky)}
+.org-col h3{font-size:21px;color:var(--navy2);margin-bottom:10px}
+.org-col p{font-size:16px;line-height:1.75;color:var(--mute)}
+.org-col ul{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.org-col li{padding:10px 12px;border-radius:10px;background:var(--ice2);border:1px solid var(--line);text-align:center;font-weight:700;color:var(--navy2);font-size:15.5px}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ref{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.ref img{display:block;width:100%;height:auto;aspect-ratio:6/1;object-fit:cover}
+.ref figcaption{padding:14px 18px;font-size:17px;font-weight:800;color:var(--navy2)}
+.ref figcaption small{display:block;font-family:var(--fe);font-size:12px;letter-spacing:.16em;color:var(--blue);margin-bottom:2px}
+.designs{display:grid;gap:10px;margin-top:14px}
+.designs img{display:block;width:100%;height:auto;border-radius:10px}
+@media (max-width:760px){
+  .org-cols,.refs{grid-template-columns:1fr}
+  .ref img{aspect-ratio:3/1}
+  .who{font-size:16.5px;text-align:left}
+}

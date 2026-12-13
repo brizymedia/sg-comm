@@ -67,3 +67,17 @@
 - og.jpg — stage.webp 위에 로고 · 문구를 얹어 만든 공유 이미지 (1200×630)
 - favicon.png · apple-touch-icon.png — 로고의 「SG」 부분만 잘라 만듦
 - 무대 디자인 시안(w37~w42)은 고객이 만든 3D · 평면 시안 이미지(기존 홈페이지 · 블로그 게시물)
+
+## 대표 행사 · 디자인 시안 (assets/img/ref/, 2026-12-13 추가)
+
+출처: 고객이 카톡으로 보낸 회사소개서 `SGCOMM_Performance.pdf`(2026-12-13 받음) 5~7쪽 사진 띠를 그대로 잘라 webp 로 저장. 사진은 손대지 않음.
+
+| 파일 | 내용 | PDF 쪽 |
+|---|---|---|
+| festival.webp | Festival — 아시아문화페스티벌 | 5 |
+| ceremony.webp | Ceremony — 인천로봇랜드 착공식 | 5 |
+| seminar.webp | Seminar — 유니시티 유니크패밀리 글로벌 세미나 | 5 |
+| event.webp | Event — 인천공항 협력사의 날 | 6 |
+| concert.webp | Concert — 박상민콘서트 겨울이야기 | 6 |
+| exhibition.webp | Exhibition — 전국주민자치 박람회 | 6 |
+| design1~3.webp | System & Rental — 무대 · 음향 · 조명 · 영상 디자인 시안 | 7 |
