@@ -10,7 +10,7 @@
   /* ---------- 회사 정보 · 문의 폼 전송처 ----------
      FORM_ENDPOINT 가 비어 있으면: 휴대폰은 문자 앱이 열리고(SMS_TO 로), PC 는 내용을 복사한 뒤 전화 안내.
      오픈할 때 큰길브리지 공용 문의 서버(앱스 스크립트) 주소를 넣으면 대표님 메일로 간다. */
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwvQ4UJRZklRX7bZB6C0s1yZgSvBAMCVccT580L_1BtiVDyh0DIxShCAvN9McZIB0b7FA/exec';
   var SMS_TO = '010-2224-7770';
   var TEL = '032-441-2249';
   var COMPANY = 'SG COMM';
@@ -217,8 +217,13 @@
   } else rvs.forEach(function (el) { el.classList.add('in'); });
 
   /* ---------- 갤러리 (대문 7장 · 현장 사진 전체) ---------- */
+  /* 관리자 모드 「사진 올리기」(upload.html)로 올린 사진 — photos 가지의 photos.json 을 현장사진 맨 앞에 합친다 */
+  var UP_LIST = 'https://raw.githubusercontent.com/brizymedia/sg-comm/photos/photos/photos.json';
+  var UP_IMG = 'https://cdn.jsdelivr.net/gh/brizymedia/sg-comm@photos/';
+  function srcT(w) { return w.u || IMG + 't' + pad(w.i) + '.webp'; }
+  function srcW(w) { return w.u || IMG + 'w' + pad(w.i) + '.webp'; }
   function card(w, k) {
-    return '<figure data-k="' + k + '" data-c="' + w.c + '"><img src="' + IMG + 't' + pad(w.i) + '.webp" alt="' + esc(w.t) + '" loading="lazy" width="640" height="480"><figcaption><em>' + esc(w.o) + '</em><b>' + esc(w.t) + '</b></figcaption></figure>';
+    return '<figure data-k="' + k + '" data-c="' + w.c + '"><img src="' + srcT(w) + '" alt="' + esc(w.t) + '" loading="lazy" width="640" height="480"><figcaption><em>' + esc(w.o) + '</em><b>' + esc(w.t) + '</b></figcaption></figure>';
   }
   var gal = $('#gal'), pf = $('#pfGrid'), list = [];
   if (gal) { list = [1, 2, 5, 6, 10, 16, 19, 33, 37].map(function (i) { return WORKS[i - 1]; }); gal.innerHTML = list.map(card).join(''); }
@@ -227,10 +232,11 @@
   if (grid && lb) {
     var figs = $$('figure', grid), lbImg = $('#lbImg'), lbT = $('#lbT'), lbM = $('#lbM'), lbK = 0, lastFocus = null;
     function vis() { return figs.filter(function (f) { return !f.classList.contains('hide'); }).map(function (f) { return +f.getAttribute('data-k'); }); }
-    function openLb(k) { var w = list[k]; lbK = k; lbImg.src = IMG + 'w' + pad(w.i) + '.webp'; lbImg.alt = w.t; lbT.textContent = w.t; lbM.textContent = w.o; if (!lb.classList.contains('on')) lastFocus = document.activeElement; lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('.x', lb).focus(); }
+    function openLb(k) { var w = list[k]; lbK = k; lbImg.src = srcW(w); lbImg.alt = w.t; lbT.textContent = w.t; lbM.textContent = w.o; if (!lb.classList.contains('on')) lastFocus = document.activeElement; lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('.x', lb).focus(); }
     function closeLb() { lb.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
     function step(d) { var v = vis(), i = v.indexOf(lbK); openLb(v[(i + d + v.length) % v.length]); }
-    figs.forEach(function (f) { f.tabIndex = 0; f.setAttribute('role', 'button'); f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(+f.getAttribute('data-k')); } }); });
+    function bindFigs() { figs = $$('figure', grid); figs.forEach(function (f) { f.tabIndex = 0; f.setAttribute('role', 'button'); f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(+f.getAttribute('data-k')); } }); }); }
+    bindFigs();
     grid.addEventListener('click', function (e) { var f = e.target.closest('figure'); if (f) openLb(+f.getAttribute('data-k')); });
     $('.x', lb).addEventListener('click', closeLb); $('.p', lb).addEventListener('click', function () { step(-1); }); $('.n', lb).addEventListener('click', function () { step(1); });
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
@@ -246,7 +252,21 @@
         var f = b.getAttribute('data-f');
         figs.forEach(function (fg) { fg.classList.toggle('hide', f !== 'all' && fg.getAttribute('data-c').split(' ').indexOf(f) < 0); });
       });
-      $$('button', filters).forEach(function (b) { var f = b.getAttribute('data-f'), n = f === 'all' ? WORKS.length : WORKS.filter(function (w) { return w.c.split(' ').indexOf(f) >= 0; }).length; var s = document.createElement('small'); s.textContent = ' ' + n; b.appendChild(s); });
+      var counts = function () { $$('button', filters).forEach(function (b) { var f = b.getAttribute('data-f'), n = f === 'all' ? list.length : list.filter(function (w) { return w.c.split(' ').indexOf(f) >= 0; }).length, s = $('small', b); if (!s) { s = document.createElement('small'); b.appendChild(s); } s.textContent = ' ' + n; }); };
+      counts();
+    }
+    if (pf) {
+      fetch(UP_LIST + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.photos || !j.photos.length) return;
+        var CATS = { cere: 1, fest: 1, meet: 1, design: 1 };
+        var up = j.photos.filter(function (x) { return x && x.path; }).map(function (x) {
+          return { u: UP_IMG + x.path.split('/').map(encodeURIComponent).join('/'), t: x.event || '행사 현장', o: [x.place, (x.date || '').replace(/-/g, '.')].filter(Boolean).join(' · ') || '현장', c: CATS[x.cat] ? x.cat : 'fest' };
+        });
+        list = up.concat(WORKS);
+        pf.innerHTML = list.map(card).join(''); bindFigs();
+        var on = filters && $('button.act', filters); if (on) on.click();
+        if (filters) counts();
+      }).catch(function () {});
     }
   }
 

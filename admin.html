@@ -21,6 +21,12 @@
 .adm button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
 .adm .err{min-height:22px;margin-top:10px;color:#B27A00;font-weight:700;font-size:15px}
 .adm ol{margin:18px 0 0;padding:16px 18px 16px 34px;background:var(--ice2);border-radius:12px;color:var(--text);font-size:14.5px;line-height:1.75;list-style:decimal}
+.adm .go{display:none;margin-top:18px;gap:10px}
+.adm .go.on{display:grid}
+.adm .go a{display:block;padding:16px 18px;border-radius:14px;border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:17px}
+.adm .go a small{display:block;margin-top:3px;color:var(--mute);font-weight:500;font-size:14px;line-height:1.5}
+.adm .go a.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.adm .go a.pri small{color:#d9ebff}
 .adm .back{display:inline-block;margin-top:18px;color:var(--blue);font-weight:700;font-size:15px}
 </style>
 </head>
@@ -29,14 +35,18 @@
   <div class="card">
     <img src="assets/img/logo.png" alt="SG COMM" width="180" height="35">
     <h1>관리자 모드</h1>
-    <p>홈페이지의 글자 · 금액 · 사진을 직접 고칠 수 있습니다.</p>
+    <p>홈페이지의 글자 · 금액 · 사진을 직접 고치고, 견적 · 계약 · 사진 올리기 같은 업무 도구를 씁니다.</p>
     <form id="f" autocomplete="off">
       <label for="pw">관리자 비밀번호</label>
       <input id="pw" type="password" inputmode="text" autocomplete="current-password" required>
       <button type="submit">관리자 모드 들어가기</button>
       <p class="err" id="err" role="alert"></p>
     </form>
-    <ol>
+    <div class="go" id="go">
+      <a class="pri" href="index.html">홈페이지 글 · 금액 · 사진 고치기<small>대문이 열리고 아래에 파란 막대가 뜹니다. 고친 뒤 「수정 내용 반영」.</small></a>
+      <a href="office.html">업무 문서함<small>견적서 · 전자계약 · 거래명세서 · 행사 일정 · 사진 올리기(같은 대표 암호)</small></a>
+    </div>
+    <ol id="howto">
       <li>들어가면 대문이 열리고 아래에 파란 막대가 뜹니다.</li>
       <li>고칠 글자나 금액을 누르고 바로 고치세요. 사진은 누르면 바꿀 수 있어요.</li>
       <li>다 고치면 막대의 「수정 내용 반영」을 누르세요.</li>
@@ -56,7 +66,9 @@
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (d) {
       if (hex(d) !== hash) { err.textContent = '비밀번호가 맞지 않습니다.'; return; }
       try { sessionStorage.setItem('sgcomm-edit-key', v); } catch (e) {}
-      location.href = 'index.html';
+      document.getElementById('f').style.display = 'none';
+      document.getElementById('howto').style.display = 'none';
+      document.getElementById('go').classList.add('on');
     });
   });
 })();
