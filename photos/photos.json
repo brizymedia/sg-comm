@@ -1,0 +1,10 @@
+{
+ "updated": "",
+ "categories": [
+  { "slug": "cere", "name": "기공 · 준공 · 개관식", "desc": "", "count": 0 },
+  { "slug": "fest", "name": "축제 · 공연", "desc": "", "count": 0 },
+  { "slug": "meet", "name": "포럼 · 시상 · 기업행사", "desc": "", "count": 0 },
+  { "slug": "design", "name": "무대 디자인 시안", "desc": "", "count": 0 }
+ ],
+ "photos": []
+}
