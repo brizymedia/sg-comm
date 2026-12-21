@@ -16,6 +16,9 @@
   'use strict';
   /* 큰길브리지 문의 서버(앱스 스크립트). 글 수정 내용이 이 주소로 메일 전송된다. */
   var SEND_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwvQ4UJRZklRX7bZB6C0s1yZgSvBAMCVccT580L_1BtiVDyh0DIxShCAvN9McZIB0b7FA/exec';
+  /* 관리자 바로 반영 서버(apps-script/edit-server). 주소가 들어가면 「사이트에 바로 반영」 단추가 생긴다.
+     비어 있으면 예전처럼 큰길브리지 메일로만 보낸다. */
+  var ADMIN_ENDPOINT = '';
   var OUR_NAME = '큰길브리지', OUR_TEL = '1533-7295', OUR_MAIL = 'gilauto325@gmail.com';
   var SITE = 'sgcomm';
 
@@ -172,8 +175,8 @@
   /* ── 막대 · 대화상자 ── */
   style();
   var bar = document.createElement('div'); bar.id = 'es-editbar';
-  bar.innerHTML = '<span class="dot"></span><span class="txt"><b>수정 모드</b> — 글자를 누르면 고칠 수 있고, 사진을 누르면 바꿀 수 있어요. 다른 페이지로 옮겨 다녀도 됩니다.</span>' +
-    '<span class="st" id="es-st"></span><button type="button" class="b undo">이 페이지 되돌리기</button><button type="button" class="b send">수정 내용 보내기</button><a class="b off" href="?edit=off">편집 끝</a>';
+  bar.innerHTML = '<span class="dot"></span><span class="txt"><b>관리자 모드</b> — 글자를 누르면 고칠 수 있고, 사진을 누르면 바꿀 수 있어요. 다른 페이지로 옮겨 다녀도 됩니다.</span>' +
+    '<span class="st" id="es-st"></span><button type="button" class="b undo">이 페이지 되돌리기</button><button type="button" class="b send">' + (ADMIN_ENDPOINT ? '수정 내용 반영' : '수정 내용 보내기') + '</button><a class="b off" href="?edit=off">편집 끝</a>';
   document.body.appendChild(bar); document.body.style.paddingBottom = '76px';
   var st = bar.querySelector('#es-st'), sendBtn = bar.querySelector('.send');
   bar.querySelector('.undo').addEventListener('click', function () {
@@ -193,13 +196,29 @@
       var dlg = document.getElementById('es-dlg'); if (dlg) dlg.parentNode.removeChild(dlg);
       dlg = document.createElement('div'); dlg.id = 'es-dlg';
       var saved = {}; try { saved = JSON.parse(localStorage.getItem('sgcomm-edit-who') || '{}'); } catch (e) {}
-      dlg.innerHTML = '<div class="box"><h3>수정 내용 보내기</h3><p class="d">바뀐 곳 <b>' + n + '</b>개' + (nImg ? ' (사진 ' + nImg + '장 포함)' : '') + '. 보내면 ' + OUR_NAME + '가 확인하고 보통 1영업일 안에 사이트에 반영합니다.</p>' +
-        '<label>보내는 분<input id="es-who" value="' + esc(saved.who || '김선호') + '"></label><label>연락처<input id="es-tel" value="' + esc(saved.tel || '') + '" placeholder="010-0000-0000"></label>' +
+      dlg.innerHTML = '<div class="box"><h3>' + (ADMIN_ENDPOINT ? '수정 내용 반영하기' : '수정 내용 보내기') + '</h3><p class="d">바뀐 곳 <b>' + n + '</b>개' + (nImg ? ' (사진 ' + nImg + '장 포함)' : '') + '. ' + (ADMIN_ENDPOINT ? '「사이트에 바로 반영」을 누르면 1~2분 뒤 홈페이지에 그대로 올라갑니다.' : '보내면 ' + OUR_NAME + '가 확인하고 보통 1영업일 안에 사이트에 반영합니다.') + '</p>' +
+        '<label>보내는 분<input id="es-who" value="' + esc(saved.who || '이서구') + '"></label><label>연락처<input id="es-tel" value="' + esc(saved.tel || '') + '" placeholder="010-0000-0000"></label>' +
         '<label>남길 말 (선택)<textarea id="es-memo" placeholder="예: 대문 첫 문장 바꿨고, 운동회 사진 두 장 교체했어요"></textarea></label>' +
-        (nImg ? '<p class="n">사진은 메일로 보내기엔 커서 <b>수정 파일</b>로 만들어집니다. 만들어진 파일을 카톡이나 메일로 ' + OUR_NAME + '(' + OUR_TEL + ' · ' + OUR_MAIL + ')에 보내 주세요. 폰에서는 공유창이 바로 뜹니다.</p>' : '') +
-        '<div class="row"><button type="button" class="b send2">보내기</button><button type="button" class="b file">수정 파일만 저장</button><button type="button" class="b x">닫기</button></div><p class="s" id="es-dst"></p></div>';
+        (nImg && !ADMIN_ENDPOINT ? '<p class="n">사진은 메일로 보내기엔 커서 <b>수정 파일</b>로 만들어집니다. 만들어진 파일을 카톡이나 메일로 ' + OUR_NAME + '(' + OUR_TEL + ' · ' + OUR_MAIL + ')에 보내 주세요. 폰에서는 공유창이 바로 뜹니다.</p>' : '') +
+        '<div class="row">' + (ADMIN_ENDPOINT ? '<button type="button" class="b apply">사이트에 바로 반영</button>' : '') + '<button type="button" class="b send2">' + (ADMIN_ENDPOINT ? OUR_NAME + '에 맡기기' : '보내기') + '</button><button type="button" class="b file">수정 파일만 저장</button><button type="button" class="b x">닫기</button></div><p class="s" id="es-dst"></p></div>';
       document.body.appendChild(dlg);
       dlg.querySelector('.x').addEventListener('click', function () { dlg.parentNode.removeChild(dlg); });
+      var ab = dlg.querySelector('.apply');
+      if (ab) ab.addEventListener('click', function () {
+        var w = who(); try { localStorage.setItem('sgcomm-edit-who', JSON.stringify(w)); } catch (e) {}
+        ab.disabled = true; ab.textContent = '반영하는 중… (최대 30초)';
+        var s = dlg.querySelector('#es-dst'); s.textContent = '';
+        applyNow(payload(all, w), function (res) {
+          ab.disabled = false; ab.textContent = '사이트에 바로 반영';
+          if (!res || !res.ok) { s.innerHTML = '반영하지 못했어요: ' + esc((res && res.error) || '연결이 안 됩니다') + '<br>「' + OUR_NAME + '에 맡기기」로 보내 주시면 대신 반영합니다.'; return; }
+          var bad = (res.report || []).filter(function (x) { return !x.ok; });
+          var good = (res.report || []).length - bad.length;
+          s.innerHTML = '<b>' + good + '곳을 반영했어요.</b> 1~2분 뒤 새로고침하면 홈페이지에 보입니다.' +
+            (bad.length ? '<br>반영 못 한 곳 ' + bad.length + '개: ' + bad.map(function (x) { return esc((x.text || x.image || x.page) + ' — ' + x.msg); }).join(' / ') : '');
+          clearAll(function () { texts = {}; images = {}; refresh(); });
+          ab.style.display = 'none';
+        });
+      });
       dlg.querySelector('.file').addEventListener('click', function () { shareFile(payload(all, who()), true); });
       dlg.querySelector('.send2').addEventListener('click', function () {
         var w = who(); if (!w.tel) { alert('연락처를 적어 주세요. 반영 뒤 문자로 알려 드립니다.'); return; }
@@ -234,6 +253,11 @@
     });
     return lines.join('\n');
   }
+  function applyNow(pl, cb) {
+    fetch(ADMIN_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'apply', pw: key, payload: pl }) })
+      .then(function (r) { return r.json(); }).then(cb).catch(function () { cb(null); });
+  }
+  function clearAll(cb) { db(function (d) { if (!d) return cb(); var tx = d.transaction('pages', 'readwrite'); tx.objectStore('pages').clear(); tx.oncomplete = function () { cb(); }; }); }
   function sendMail(pl, cb) {
     if (!SEND_ENDPOINT) return cb(false);
     var light = JSON.parse(JSON.stringify(pl));
@@ -265,7 +289,7 @@
       '#es-editbar .b{border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;color:#ddd;background:#333}#es-editbar .send{background:#FFE85C;color:#111}#es-editbar .send:disabled{opacity:.4;cursor:default}' +
       '#es-dlg{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}#es-dlg .box{background:#fff;color:#111;border-radius:14px;padding:22px;width:min(520px,100%);display:grid;gap:10px;font:14px/1.5 Pretendard,"Malgun Gothic",system-ui,sans-serif;max-height:90vh;overflow:auto}' +
       '#es-dlg h3{font-size:19px;margin:0}#es-dlg .d{color:#444;margin:0}#es-dlg .n{background:#FFF7D6;border-radius:8px;padding:10px 12px;color:#6b4f00;margin:0}#es-dlg label{display:grid;gap:4px;font-weight:700;font-size:13px}#es-dlg input,#es-dlg textarea{font:inherit;font-weight:400;padding:10px;border:1.5px solid #cbd;border-radius:8px;width:100%}#es-dlg textarea{min-height:70px}' +
-      '#es-dlg .row{display:flex;gap:8px;flex-wrap:wrap}#es-dlg .b{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:#eee}#es-dlg .send2{background:#0E1F3F;color:#fff}#es-dlg .s{margin:0;font-size:13px;color:#1F7A4D}' +
+      '#es-dlg .row{display:flex;gap:8px;flex-wrap:wrap}#es-dlg .b{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:#eee}#es-dlg .send2{background:#0E1F3F;color:#fff}#es-dlg .apply{background:#1668C4;color:#fff}#es-dlg .apply+.send2{background:#eee;color:#111}#es-dlg .s{margin:0;font-size:13px;color:#1F7A4D}' +
       '#es-toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,10px);z-index:2147483002;opacity:0;background:#222;color:#fff;padding:10px 16px;border-radius:10px;font:14px Pretendard,system-ui,sans-serif;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}#es-toast.on{opacity:1;transform:translate(-50%,0)}#es-toast.good{background:#1F7A4D}' +
       '@media(max-width:640px){#es-editbar{flex-wrap:wrap;font-size:13px}#es-editbar .txt{flex-basis:100%}}';
     document.head.appendChild(s);

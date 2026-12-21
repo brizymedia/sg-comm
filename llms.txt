@@ -10,6 +10,6 @@
 ## 페이지
 - [회사소개](https://brizymedia.github.io/sg-comm/about.html): 대표 인사말, 회사 정보, 걸어온 길, 오시는 길
 - [하는 일](https://brizymedia.github.io/sg-comm/service.html): 세 분야, 행사대행 · 전문인력 기준가, 진행 순서
-- [보유 장비 · 렌탈](https://brizymedia.github.io/sg-comm/equipment.html): 음향 A~E세트(40만 원부터), 조명 A~E세트, 무대 10 · 20평형, LED 전광판 150~300인치, 중계카메라, 행사용품 12종 기준가
+- [보유 장비 · 렌탈](https://brizymedia.github.io/sg-comm/equipment.html): 음향 A~E세트(60만 원부터), 조명 A~E세트, 무대 10 · 20평형, LED 전광판 150~300인치, 중계카메라, 행사용품 12종 기준가
 - [현장 사진](https://brizymedia.github.io/sg-comm/portfolio.html): 기공식 · 준공식, 축제 · 공연, 포럼 · 시상식, 무대 디자인 시안
 - [견적문의 · 자주 묻는 질문](https://brizymedia.github.io/sg-comm/contact.html)

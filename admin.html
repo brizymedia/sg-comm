@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>관리자 모드 | SG COMM</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="sgcomm-edit" content="c3e16950b9bc99e99bcd0974c5ab86b443befcc9278fdea4c55f958be0e2b717">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261221">
+<style>
+.adm{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--navy)}
+.adm .card{width:min(440px,100%);background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.adm img{height:34px;width:auto}
+.adm h1{font-size:24px;margin:20px 0 6px;color:var(--navy)}
+.adm p{color:var(--mute);font-size:15.5px;line-height:1.7}
+.adm label{display:block;margin-top:20px;font-weight:700;color:var(--ink)}
+.adm input{width:100%;margin-top:8px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:17px}
+.adm input:focus{outline:none;border-color:var(--blue)}
+.adm button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.adm .err{min-height:22px;margin-top:10px;color:#B27A00;font-weight:700;font-size:15px}
+.adm ol{margin:18px 0 0;padding:16px 18px 16px 34px;background:var(--ice2);border-radius:12px;color:var(--text);font-size:14.5px;line-height:1.75;list-style:decimal}
+.adm .back{display:inline-block;margin-top:18px;color:var(--blue);font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<main class="adm">
+  <div class="card">
+    <img src="assets/img/logo.png" alt="SG COMM" width="180" height="35">
+    <h1>관리자 모드</h1>
+    <p>홈페이지의 글자 · 금액 · 사진을 직접 고칠 수 있습니다.</p>
+    <form id="f" autocomplete="off">
+      <label for="pw">관리자 비밀번호</label>
+      <input id="pw" type="password" inputmode="text" autocomplete="current-password" required>
+      <button type="submit">관리자 모드 들어가기</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <ol>
+      <li>들어가면 대문이 열리고 아래에 파란 막대가 뜹니다.</li>
+      <li>고칠 글자나 금액을 누르고 바로 고치세요. 사진은 누르면 바꿀 수 있어요.</li>
+      <li>다 고치면 막대의 「수정 내용 반영」을 누르세요.</li>
+      <li>끝낼 때는 「편집 끝」.</li>
+    </ol>
+    <a class="back" href="index.html">← 홈페이지로</a>
+  </div>
+</main>
+<script>
+(function () {
+  var hash = document.querySelector('meta[name="sgcomm-edit"]').content;
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  document.getElementById('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = document.getElementById('pw').value.trim(), err = document.getElementById('err');
+    if (!v) return;
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (d) {
+      if (hex(d) !== hash) { err.textContent = '비밀번호가 맞지 않습니다.'; return; }
+      try { sessionStorage.setItem('sgcomm-edit-key', v); } catch (e) {}
+      location.href = 'index.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>
