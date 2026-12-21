@@ -18,7 +18,7 @@
   var SEND_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwvQ4UJRZklRX7bZB6C0s1yZgSvBAMCVccT580L_1BtiVDyh0DIxShCAvN9McZIB0b7FA/exec';
   /* 관리자 바로 반영 서버(apps-script/edit-server). 주소가 들어가면 「사이트에 바로 반영」 단추가 생긴다.
      비어 있으면 예전처럼 큰길브리지 메일로만 보낸다. */
-  var ADMIN_ENDPOINT = '';
+  var ADMIN_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzcMFzU69xJn46cen6prsNRFwZwLoa2AfVZUklhAneBqjv6rSt62BQU3KSGiyBLf6yD/exec';
   var OUR_NAME = '큰길브리지', OUR_TEL = '1533-7295', OUR_MAIL = 'gilauto325@gmail.com';
   var SITE = 'sgcomm';
 
