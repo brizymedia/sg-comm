@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://brizymedia.github.io/sg-comm/sitemap.xml
-Disallow: /sg-comm/admin.html
 Disallow: /admin.html
+Disallow: /contract.html
+Disallow: /office.html
+Disallow: /schedule.html
+Disallow: /statement.html
+Disallow: /upload.html
+
+Sitemap: https://www.xn--9t4b29bmo8ba02bs2s.kr/sitemap.xml

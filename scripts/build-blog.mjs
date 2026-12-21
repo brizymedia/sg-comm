@@ -21,8 +21,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const SITE = 'https://www.xn--9t4b29bmo8ba02bs2s.kr';   // 에스지씨오엠엠.kr (루트)
-const OLD_SITE = 'https://brizymedia.github.io/sg-comm';          // 틀(notice.html) 안의 옛 주소 — 블로그에서는 SITE 로 바꾼다
-export const NOINDEX = true;   // ← 도메인 연결 · 검색 등록 때 false 로 바꾸고 다시 빌드한다(robots meta 를 빼고 sitemap · llms.txt 도 갱신)
+const OLD_SITE = 'https://www.xn--9t4b29bmo8ba02bs2s.kr';          // 틀(notice.html) 안의 옛 주소 — 블로그에서는 SITE 로 바꾼다
+export const NOINDEX = false;   // ← 도메인 연결 · 검색 등록 때 false 로 바꾸고 다시 빌드한다(robots meta 를 빼고 sitemap · llms.txt 도 갱신)
 export const BRAND = 'SG COMM 에스지씨오엠엠';
 const 쪽당 = 24;
 
