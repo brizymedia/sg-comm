@@ -31,8 +31,8 @@ CODE_PRE = 'SG-'                                    # 계약 번호 앞글자
 BLOG     = 'https://blog.naver.com/sugoo99'
 
 # 서버 주소 — 형님 구글 계정(gilauto325)으로 배포한 뒤 넣는다. 비어 있으면 관리자 모드가 「서버 연결 전」으로 안내
-CONTRACT_URL = ''
-GALLERY_URL  = ''
+CONTRACT_URL = 'https://script.google.com/macros/s/AKfycbz_2wKkYFwemj7cTO8vfvkd7jv1XZYrJLpQyaD3fRtUUtiv2hnujlfw9jLjzG0oQKaLqw/exec'   # 2026-12-22 어대리 배포 (gilauto325, BOX_PW = 대표 암호)
+GALLERY_URL  = 'https://script.google.com/macros/s/AKfycbzp3pXTtn3cGtCxXPPx7ZQ8BJRnPxeXI6A-hi-Lq3MHhKdrhUXp8YzJsrsjzQnCmLIv/exec'   # 비밀번호는 서버 속성에만
 
 LOGO_FILE = 'assets/img/favicon.png'                # 머리글에 쓰는 네모 마크
 MAIL_LOGO = HOME + '/assets/img/logo-white.png'     # 메일 머리(어두운 바탕용 흰 로고 PNG)

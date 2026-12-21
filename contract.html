@@ -196,7 +196,7 @@
 </style>
   <script defer src="https://www.ai-make.co.kr/stats/stats.js" data-site="sgcomm"></script>
 <!-- 관리자 화면(?admin=1) 잠금 — 대표 암호(계약 서버 BOX_PW)로 연다 -->
-<script src="admin-lock.js" data-server='' data-key='sgcomm-quote-box-pw' data-name='SG COMM'></script>
+<script src="admin-lock.js" data-server='https://script.google.com/macros/s/AKfycbz_2wKkYFwemj7cTO8vfvkd7jv1XZYrJLpQyaD3fRtUUtiv2hnujlfw9jLjzG0oQKaLqw/exec' data-key='sgcomm-quote-box-pw' data-name='SG COMM'></script>
 </head>
 <body>
 
@@ -462,7 +462,7 @@
 /* 계약 서버 주소를 여기 박아둔다. 그래야 어느 컴퓨터·휴대폰에서 열어도
    설정 없이 바로 짧은 링크가 나오고, 고객이 서명하면 자동으로 메일이 온다.
    (이 주소는 고객에게 보내는 링크의 &s= 에도 어차피 들어간다. 비밀이 아니다) */
-const 서버주소_기본 = '';
+const 서버주소_기본 = 'https://script.google.com/macros/s/AKfycbz_2wKkYFwemj7cTO8vfvkd7jv1XZYrJLpQyaD3fRtUUtiv2hnujlfw9jLjzG0oQKaLqw/exec';
 const 회사_수신_이메일 = 'sugoo99@naver.com';   // 서버 없을 때 서명본 메일 폴백(FormSubmit)
 const STAMP_SRC = 'assets/img/stamp-sgcomm.png';  // 대표님 인감(투명 PNG)을 이 이름으로 넣으면 찍힌다. 없으면 「(인)」
 const $ = (s, r=document) => r.querySelector(s);
